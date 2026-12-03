@@ -2,10 +2,13 @@ import os
 from sqlalchemy import create_engine, inspect
 from sqlalchemy.orm import declarative_base, sessionmaker
 
-# Sesuaikan user/password/host bila perlu, atau set DATABASE_URL.
-# PostgreSQL (Supabase): postgresql+psycopg://user:pass@host:5432/postgres
-DATABASE_URL = os.getenv(
-    "DATABASE_URL", "mysql+pymysql://root:@localhost:3306/stres_mahasiswa")
+# Set DATABASE_URL in the environment for deployment. Supabase PostgreSQL URLs
+# using postgres:// or postgresql:// are normalized to the installed psycopg driver.
+DATABASE_URL = os.getenv("DATABASE_URL")
+if not DATABASE_URL:
+    DATABASE_URL = "mysql+pymysql://root:@localhost:3306/stres_mahasiswa"
+elif DATABASE_URL.startswith(("postgres://", "postgresql://")):
+    DATABASE_URL = "postgresql+psycopg://" + DATABASE_URL.split("://", 1)[1]
 
 engine = create_engine(DATABASE_URL, pool_pre_ping=True)
 SessionLocal = sessionmaker(bind=engine, autoflush=False, autocommit=False)
