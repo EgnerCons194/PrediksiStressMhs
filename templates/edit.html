@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Edit data{% endblock %}
+{% block content %}
+<h1 class="page-title">Edit data mahasiswa</h1>
+{% if error %}<p class="alert">{{ error }}</p>{% endif %}
+<section class="panel">
+  <p class="muted">Prediksi dihitung ulang dari data baru setelah Anda menyimpan perubahan.</p>
+  <form method="post" action="/edit/{{ rec.id }}">
+    {% include "_form_fields.html" %}
+    <div class="actions full">
+      <button class="btn" type="submit">Simpan perubahan</button>
+      <a class="btn btn-ghost" href="/prediksi#riwayat">Batal</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

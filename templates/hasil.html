@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Hasil prediksi{% endblock %}
+{% block content %}
+<p class="back"><a href="/prediksi#riwayat">&larr; Kembali ke riwayat</a></p>
+
+<section class="result {{ rec.hasil_prediksi|lower }}">
+  <p>Hasil untuk {{ rec.nama_mahasiswa }} ({{ rec.nim }}), {{ rec.created_at.strftime('%d/%m/%Y %H:%M') }}</p>
+  <h2>Stres {{ rec.hasil_prediksi }}</h2>
+  <p>{{ catatan[rec.hasil_prediksi] }}</p>
+  <div class="probs">
+    <div class="bar"><span>Rendah</span><div class="track"><i style="width: {{ (rec.prob_rendah * 100)|round(1) }}%"></i></div><b>{{ '%.1f'|format(rec.prob_rendah * 100) }}%</b></div>
+    <div class="bar"><span>Sedang</span><div class="track"><i style="width: {{ (rec.prob_sedang * 100)|round(1) }}%"></i></div><b>{{ '%.1f'|format(rec.prob_sedang * 100) }}%</b></div>
+    <div class="bar"><span>Tinggi</span><div class="track"><i style="width: {{ (rec.prob_tinggi * 100)|round(1) }}%"></i></div><b>{{ '%.1f'|format(rec.prob_tinggi * 100) }}%</b></div>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Tiga faktor yang paling mendorong hasil</h2>
+  {% if faktor %}
+  <p class="muted">Dipilih dari fitur yang berbobot besar di model dan nilainya paling menyimpang dari rata-rata data latih.</p>
+  <ol class="faktor">
+    {% for f in faktor %}
+    <li>
+      <div><b>{{ f.label }}</b> <span class="tag {{ 'tinggi' if f.risiko else 'rendah' }}">{{ 'Faktor risiko' if f.risiko else 'Faktor pelindung' }}</span></div>
+      <p class="muted">Jawaban Anda: {{ f.nilai_teks }}. Rata-rata data latih: {{ f.rata }} dari 5. Bobot fitur ini di model: {{ f.bobot }}%.</p>
+    </li>
+    {% endfor %}
+  </ol>
+  {% else %}
+  <p class="muted">Faktor utama belum tersedia. Pastikan model sudah dilatih dengan <code>python train_model.py</code>.</p>
+  {% endif %}
+</section>
+
+<section class="panel">
+  <h2>Saran otomatis dari sistem AI</h2>
+  <p>{{ saran.ringkasan }}</p>
+  {% if saran.peringatan %}<p class="alert">{{ saran.peringatan }}</p>{% endif %}
+  <div class="langkah">
+    {% for s in saran.langkah %}
+    <article class="{{ 'risiko' if s.risiko else 'jaga' }}">
+      <h3>{{ s.judul }}</h3>
+      <p>{{ s.isi }}</p>
+    </article>
+    {% endfor %}
+  </div>
+  <p class="note">Saran disusun otomatis dari hasil prediksi model dan faktor utamanya. Ini panduan umum, bukan diagnosis atau pengganti konsultasi profesional.</p>
+</section>
+
+<section class="panel">
+  <h2>Jawaban Anda</h2>
+  <ol class="jawaban">{% for tanya, j in jawaban %}<li>{{ tanya }} <b class="jwb">{{ j }}</b></li>{% endfor %}</ol>
+</section>
+
+<div class="actions">
+  <button class="btn" type="button" data-print>Cetak halaman</button>
+  <a class="btn btn-ghost" href="/edit/{{ rec.id }}">Edit data</a>
+</div>
+{% endblock %}

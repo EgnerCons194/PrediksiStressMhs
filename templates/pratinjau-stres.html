@@ -1,0 +1,1233 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pratinjau Prediksi Stres Mahasiswa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@500;600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>:root{--ink:#1d2b2a;--muted:#5e6f6c;--bg:#f3f6f5;--card:#fff;--line:#d9e2e0;--teal:#1b6b66;--teal-d:#124f4b;
+--low:#2f7d4f;--low-bg:#e3f2e9;--mid:#a86a00;--mid-bg:#fbefd5;--high:#b3382c;--high-bg:#fbe4e1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Public Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;line-height:1.2;margin:0 0 .6rem}
+h1{font-size:2.2rem}h2{font-size:1.45rem}h3{font-size:1.1rem;margin-top:1.4rem}
+a{color:var(--teal)}code{background:#e6eeec;padding:1px 6px;border-radius:4px;font-size:.9em}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding:.9rem 5vw;background:var(--teal-d);color:#fff}
+.brand{font:600 1.25rem Newsreader,serif;color:#fff;text-decoration:none}
+.topbar nav a{color:#cfe5e2;text-decoration:none;margin-left:1.2rem;padding:.3rem 0;border-bottom:2px solid transparent}
+.topbar nav a:hover,.topbar nav a.on{color:#fff;border-color:#fff}
+.wrap{max-width:1000px;margin:0 auto;padding:2rem 5vw 3rem}
+.hero{padding:2.2rem 0 1.6rem;max-width:720px}.hero h1{font-size:2.5rem}
+.hero p{color:var(--muted);font-size:1.08rem}
+.page-title{margin-bottom:1rem}.lead{color:var(--muted);max-width:680px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1.5rem;margin-bottom:1.4rem}
+.btn{display:inline-block;background:var(--teal);color:#fff;border:0;border-radius:8px;padding:.7rem 1.4rem;font:600 1rem inherit;font-family:inherit;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--teal-d)}
+.btn:focus-visible,.btn-del:focus-visible,input:focus-visible{outline:3px solid #7cc4bd;outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem 1.2rem}
+.grid label{display:flex;flex-direction:column;font-weight:500;font-size:.95rem;gap:.3rem}
+.grid input,.grid select{padding:.6rem .75rem;border:1px solid #b9c7c4;border-radius:8px;font:inherit}
+.full{grid-column:1/-1}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{padding:.6rem .7rem;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{background:#eef3f2;font-weight:600}
+.tag{display:inline-block;padding:.15rem .7rem;border-radius:99px;font-weight:600;font-size:.85rem}
+.tag.rendah,.result.rendah{background:var(--low-bg);color:var(--low)}
+.tag.sedang,.result.sedang{background:var(--mid-bg);color:var(--mid)}
+.tag.tinggi,.result.tinggi{background:var(--high-bg);color:var(--high)}
+.result{border-radius:10px;padding:1.3rem 1.5rem;margin-bottom:1.4rem}
+.result h2{font-size:1.8rem;margin:.1rem 0 .4rem}.result p{margin:0}
+.btn-del{background:transparent;color:var(--high);border:1px solid var(--high);border-radius:6px;padding:.3rem .8rem;font:inherit;font-size:.85rem;cursor:pointer}
+.btn-del:hover{background:var(--high);color:#fff}
+.alert,.ok{padding:.8rem 1rem;border-radius:8px;margin:0 0 1.2rem}
+.alert{background:var(--high-bg);color:var(--high)}.ok{background:var(--low-bg);color:var(--low)}
+.muted,.note{color:var(--muted)}.note{font-size:.9rem}
+.stats{display:flex;gap:1rem;flex-wrap:wrap;margin:1rem 0}
+.stats div{flex:1 1 140px;border-left:4px solid var(--teal);padding:.2rem 1rem}
+.stats .big{display:block;font:600 2rem Newsreader,serif}.stats span{color:var(--muted);font-size:.9rem}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem}
+dl{margin:0}dt{color:var(--muted);font-size:.85rem;margin-top:.7rem}dd{margin:0;font-weight:500}
+.foot{text-align:center;color:var(--muted);font-size:.85rem;padding:1.5rem 5vw}
+@media(max-width:640px){h1,.hero h1{font-size:1.75rem}.grid{grid-template-columns:1fr}.bar{grid-template-columns:120px 1fr 48px}.topbar nav a{margin:0 1rem 0 0}}
+
+fieldset{border:1px solid var(--line);border-radius:10px;padding:.9rem 1.2rem 1.2rem;margin:0 0 1rem}
+legend{font:600 1.1rem Newsreader,serif;padding:0 .5rem}
+.hint{font-weight:400;color:var(--muted);font-size:.8rem;line-height:1.3}
+.grid select{background:#fff}
+.bar{display:grid;grid-template-columns:230px 1fr 56px;align-items:center;gap:.7rem;margin:.35rem 0;font-size:.9rem}
+.bar .track{background:#e3ebe9;border-radius:5px;height:10px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal);border-radius:5px;min-width:2px}
+.bar b{text-align:right}
+.probs{margin-top:1rem;max-width:520px}
+.probs .bar{grid-template-columns:70px 1fr 56px}
+.probs .track{background:rgba(255,255,255,.65)}.probs i{background:currentColor}
+.aksi{display:flex;gap:.4rem;align-items:center}.aksi form{margin:0}
+.btn-detail{text-decoration:none;display:inline-block;background:transparent;color:var(--teal);border:1px solid var(--teal);border-radius:6px;padding:.3rem .8rem;font:inherit;font-size:.85rem;cursor:pointer}
+.btn-detail:hover{background:var(--teal);color:#fff}
+.detail td{background:#f6f9f8;white-space:normal}
+.detail dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:.2rem 1.2rem}
+.detail dt{margin-top:.4rem}
+@media(max-width:640px){.bar{grid-template-columns:130px 1fr 48px}.probs .bar{grid-template-columns:60px 1fr 48px}}
+
+.btn-sm{padding:.5rem 1rem}
+.btn-ghost{background:transparent;color:var(--teal);border:1px solid var(--teal)}
+.btn-ghost:hover{background:var(--teal);color:#fff}
+.actions{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center}
+.actions.full{grid-column:1/-1}
+.back{margin:0 0 1rem}
+.filter{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin:1rem 0}
+.filter input,.filter select{padding:.5rem .7rem;border:1px solid #b9c7c4;border-radius:8px;font:inherit;background:#fff}
+.filter input{flex:1 1 200px}
+.link-reset{color:var(--muted);font-size:.9rem}
+.charts{display:grid;grid-template-columns:1fr 1.6fr;gap:1.4rem;margin-top:1rem}
+.chartbox h3{margin-top:0}
+.cv{position:relative;height:300px}
+.chartbox.small{max-width:340px;margin-bottom:.5rem}.chartbox.small .cv{height:230px}
+.faktor{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.8rem}
+.faktor li{border-left:4px solid var(--teal);padding:.2rem 1rem}
+.faktor p{margin:.2rem 0 0}
+.langkah{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin:1rem 0}
+.langkah article{border:1px solid var(--line);border-radius:10px;padding:1rem 1.2rem}
+.langkah article.risiko{border-left:4px solid var(--high)}.langkah article.jaga{border-left:4px solid var(--low)}
+.langkah h3{margin:0 0 .3rem;font-size:1.05rem}.langkah p{margin:0}
+.inputs{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:.2rem 1.2rem;margin:0}
+.inputs dt{margin-top:.4rem}
+@media(max-width:760px){.charts{grid-template-columns:1fr}}
+@media print{.topbar,.foot,.actions,.back{display:none}.panel{break-inside:avoid}}
+
+.skala-info{color:var(--muted);margin:0 0 .4rem}
+.progress{position:sticky;top:0;z-index:2;background:var(--card);padding:.5rem 0;margin:0 0 .6rem;font-size:.9rem;font-weight:500;color:var(--teal);border-bottom:1px solid var(--line)}
+fieldset.q{border:1px solid var(--line);border-radius:10px;padding:.8rem 1.1rem 1rem;margin:0 0 .8rem;min-width:0}
+fieldset.q legend{font:500 1rem/1.4 "Public Sans",system-ui,sans-serif;padding:0 .4rem}
+.no{color:var(--teal);font-weight:600}
+.skala{display:flex;gap:.5rem;margin:.5rem 0 .4rem}
+.opt{position:relative;flex:1;max-width:86px}
+.opt input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opt span{display:block;text-align:center;padding:.6rem 0;border:1px solid #b9c7c4;border-radius:8px;font-weight:600;background:#fff;color:var(--ink)}
+.opt:hover span{border-color:var(--teal)}
+.opt input:checked+span{background:var(--teal);border-color:var(--teal);color:#fff}
+.opt input:focus-visible+span{outline:3px solid #7cc4bd;outline-offset:2px}
+.anchor{display:flex;justify-content:space-between;gap:1rem;font-size:.8rem;color:var(--muted)}
+.jawaban{padding-left:1.4rem;margin:.5rem 0 0}.jawaban li{padding:.35rem 0;border-bottom:1px solid var(--line)}
+.jwb{display:inline-block;min-width:1.8rem;text-align:center;background:var(--teal);color:#fff;border-radius:6px;margin-left:.4rem;padding:0 .4rem}
+@media(max-width:640px){.opt{max-width:none}}
+
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.view[hidden]{display:none}.preview-note{background:#fff8e1;color:#7a5a00;text-align:center;font-size:.85rem;padding:.4rem 1rem}
+@media (prefers-color-scheme:dark){:root{--ink:#e4ecea;--muted:#9db1ad;--bg:#121a19;--card:#1a2625;--line:#2c3b39;--teal:#4fb3ab;--teal-d:#0f3a37;--low:#7fd3a0;--low-bg:#1c3a2a;--mid:#f0b95a;--mid-bg:#3d2f10;--high:#f08a7e;--high-bg:#42201c}
+th{background:#22302f}code{background:#22302f}.grid input,.grid select,.filter input,.filter select{background:#121a19;color:var(--ink);border-color:#3a4d4a}.btn{color:#06201e}.btn:hover{color:#fff}.preview-note{background:#3a3010;color:#f0d98a}.opt span{background:#121a19;border-color:#3a4d4a}.opt input:checked+span{color:#06201e}.jwb{color:#06201e}}
+</style></head><body>
+<div class="preview-note">Pratinjau tampilan dengan data contoh. Penyimpanan, edit, hapus, dan ekspor tidak aktif di sini.</div>
+<header class="topbar"><a class="brand" href="#beranda">Kesehatan Mental Kampus</a><nav><a href="#beranda" data-v="beranda">Beranda</a><a href="#prediksi" data-v="prediksi">Prediksi</a><a href="#kontak" data-v="kontak">Kontak</a></nav></header>
+<section class="view wrap" id="v-beranda" hidden>
+<section class="hero">
+  <h1>Kenali tingkat stres sebelum berdampak pada kuliah dan kesehatan Anda.</h1>
+  <p>Isi data kondisi psikologis, fisik, lingkungan, akademik, dan sosial. Model machine learning memperkirakan apakah stres Anda
+     <b>Rendah</b>, <b>Sedang</b>, atau <b>Tinggi</b>, lengkap dengan tingkat keyakinannya. Tujuannya deteksi dini, supaya mahasiswa dan
+     pihak kampus bisa mengambil langkah lebih awal.</p>
+  <a class="btn" href="#prediksi">Mulai prediksi</a>
+</section>
+
+<section class="panel">
+  <h2>Tujuan website</h2>
+  <p>Stres akademik yang dibiarkan dapat menurunkan prestasi dan memicu masalah kesehatan mental. Website ini
+     membantu mahasiswa melakukan skrining awal secara cepat, menyimpan riwayat hasilnya, dan mendapat saran
+     tindak lanjut. Sistem ini <b>tidak</b> mendiagnosis gangguan jiwa dan tidak menggantikan psikolog.</p>
+</section>
+
+<section class="panel">
+  <h2>Dataset</h2>
+  <p>Dataset <i>Student Stress Factors</i> (StressLevelDataset.csv) bertipe tabular dengan
+    <b>20 fitur</b> dan <b>1 target</b> (<code>stress_level</code>: 0 = Rendah, 1 = Sedang, 2 = Tinggi).
+    Total <b>1100</b> data: <b>880</b> data latih (80%) dan <b>220</b> data uji (20%).
+    Sebaran kelas: Rendah 373, Sedang 358, Tinggi 369.
+    
+    Nilai kosong diisi median, lalu fitur distandarkan dengan StandardScaler.</p>
+  <p class="note">Pada form, setiap pertanyaan dijawab dengan skala 1-5, lalu dikonversi otomatis ke rentang dataset (misalnya 1-5 menjadi 0-21 untuk tingkat kecemasan).</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Variabel</th><th>Rentang pada dataset</th><th>Penjelasan</th></tr></thead>
+    <tbody>
+    
+      <tr><td>Tingkat kecemasan <span class="muted">(anxiety_level)</span></td><td>0 - 21</td><td>Skor 0-21, makin tinggi makin cemas</td></tr>
+    
+      <tr><td>Harga diri <span class="muted">(self_esteem)</span></td><td>0 - 30</td><td>Skor 0-30, makin tinggi makin percaya diri</td></tr>
+    
+      <tr><td>Riwayat gangguan mental <span class="muted">(mental_health_history)</span></td><td>0 - 1</td><td>0 = tidak ada, 1 = ada</td></tr>
+    
+      <tr><td>Tingkat depresi <span class="muted">(depression)</span></td><td>0 - 27</td><td>Skor 0-27, makin tinggi makin depresif</td></tr>
+    
+      <tr><td>Sakit kepala <span class="muted">(headache)</span></td><td>0 - 5</td><td>0 = tidak pernah, 5 = sangat sering</td></tr>
+    
+      <tr><td>Tekanan darah <span class="muted">(blood_pressure)</span></td><td>1 - 3</td><td>1 = rendah, 2 = normal, 3 = tinggi</td></tr>
+    
+      <tr><td>Kualitas tidur <span class="muted">(sleep_quality)</span></td><td>0 - 5</td><td>0 = sangat buruk, 5 = sangat baik</td></tr>
+    
+      <tr><td>Gangguan pernapasan <span class="muted">(breathing_problem)</span></td><td>0 - 5</td><td>0 = tidak ada, 5 = sangat berat</td></tr>
+    
+      <tr><td>Tingkat kebisingan <span class="muted">(noise_level)</span></td><td>0 - 5</td><td>0 = sangat tenang, 5 = sangat bising</td></tr>
+    
+      <tr><td>Kondisi tempat tinggal <span class="muted">(living_conditions)</span></td><td>0 - 5</td><td>0 = sangat buruk, 5 = sangat baik</td></tr>
+    
+      <tr><td>Rasa aman <span class="muted">(safety)</span></td><td>0 - 5</td><td>0 = tidak aman, 5 = sangat aman</td></tr>
+    
+      <tr><td>Pemenuhan kebutuhan dasar <span class="muted">(basic_needs)</span></td><td>0 - 5</td><td>0 = tidak terpenuhi, 5 = sangat terpenuhi</td></tr>
+    
+      <tr><td>Prestasi akademik <span class="muted">(academic_performance)</span></td><td>0 - 5</td><td>0 = sangat buruk, 5 = sangat baik</td></tr>
+    
+      <tr><td>Beban belajar <span class="muted">(study_load)</span></td><td>0 - 5</td><td>0 = sangat ringan, 5 = sangat berat</td></tr>
+    
+      <tr><td>Hubungan dengan dosen/guru <span class="muted">(teacher_student_relationship)</span></td><td>0 - 5</td><td>0 = sangat buruk, 5 = sangat baik</td></tr>
+    
+      <tr><td>Kekhawatiran karier masa depan <span class="muted">(future_career_concerns)</span></td><td>0 - 5</td><td>0 = tidak khawatir, 5 = sangat khawatir</td></tr>
+    
+      <tr><td>Dukungan sosial <span class="muted">(social_support)</span></td><td>0 - 3</td><td>0 = tidak ada, 3 = tinggi</td></tr>
+    
+      <tr><td>Tekanan teman sebaya <span class="muted">(peer_pressure)</span></td><td>0 - 5</td><td>0 = tidak ada, 5 = sangat besar</td></tr>
+    
+      <tr><td>Kegiatan ekstrakurikuler <span class="muted">(extracurricular_activities)</span></td><td>0 - 5</td><td>0 = tidak ada, 5 = sangat padat</td></tr>
+    
+      <tr><td>Perundungan (bullying) <span class="muted">(bullying)</span></td><td>0 - 5</td><td>0 = tidak pernah, 5 = sangat sering</td></tr>
+    
+      <tr><td><b>Tingkat stres</b> <span class="muted">(stress_level)</span></td><td>0 - 2</td><td>Rendah, Sedang, Tinggi</td></tr>
+    </tbody></table></div>
+</section>
+
+<section class="panel">
+  <h2>Model AI: Random Forest</h2>
+  <p><b>Random Forest Classifier</b> menggabungkan banyak pohon keputusan, dan kelas akhir ditentukan lewat
+    pemungutan suara terbanyak. Alasan memilihnya: cocok untuk data tabular dengan banyak fitur, tahan terhadap noise dan
+    <i>overfitting</i>, tidak sensitif terhadap skala fitur, serta dapat menunjukkan fitur yang paling berpengaruh.
+    Model dituning dengan GridSearchCV (5-fold cross-validation).</p>
+  
+  <div class="stats">
+    <div><span class="big">88.6%</span><span>Akurasi data uji</span></div>
+    <div><span class="big">87.8%</span><span>Rata-rata CV 5-fold (&plusmn;2.7)</span></div>
+    <div><span class="big">220</span><span>Data uji</span></div>
+  </div>
+  <p class="note">Parameter terbaik hasil tuning: <code>max_depth=10</code> <code>max_features=sqrt</code> <code>min_samples_leaf=1</code> <code>n_estimators=100</code> </p>
+
+  <h3>Perbandingan algoritma</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Algoritma</th><th>Akurasi CV</th><th>Akurasi uji</th><th>F1 macro uji</th></tr></thead>
+    <tbody>
+      <tr><td>Random Forest <span class="tag rendah">dipakai</span></td>
+      <td>87.84% (&plusmn;2.68)</td>
+      <td>88.64%</td><td>0.8861</td></tr>
+      <tr><td>Logistic Regression</td>
+      <td>88.30% (&plusmn;3.40)</td>
+      <td>88.64%</td><td>0.8868</td></tr>
+      <tr><td>Gradient Boosting</td>
+      <td>88.86% (&plusmn;2.17)</td>
+      <td>90.00%</td><td>0.9001</td></tr></tbody></table></div>
+
+  <h3>Precision, Recall, dan F1-Score (Random Forest)</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Kelas</th><th>Precision</th><th>Recall</th><th>F1-Score</th></tr></thead>
+    <tbody><tr><td>Rendah</td><td>0.9242</td><td>0.8243</td><td>0.8714</td></tr><tr><td>Sedang</td><td>0.8816</td><td>0.9306</td><td>0.9054</td></tr><tr><td>Tinggi</td><td>0.859</td><td>0.9054</td><td>0.8816</td></tr></tbody></table></div>
+
+  <h3>Confusion matrix</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Aktual \ Prediksi</th><th>Rendah</th><th>Sedang</th><th>Tinggi</th></tr></thead>
+    <tbody><tr><td>Rendah</td><td>61</td><td>5</td><td>8</td></tr><tr><td>Sedang</td><td>2</td><td>67</td><td>3</td></tr><tr><td>Tinggi</td><td>3</td><td>4</td><td>67</td></tr></tbody></table></div>
+
+  <div class="charts">
+    <div class="chartbox">
+      <h3>Distribusi kelas pada dataset</h3>
+      <div class="cv"><canvas data-chart="donut" data-labels='["Rendah", "Sedang", "Tinggi"]' data-values='[373, 358, 369]'></canvas></div>
+    </div>
+    <div class="chartbox">
+      <h3>10 fitur paling berpengaruh (%)</h3>
+      <div class="cv"><canvas data-chart="bar" data-labels='["Tekanan darah", "Kualitas tidur", "Hubungan dengan dosen/guru", "Pemenuhan kebutuhan dasar", "Prestasi akademik", "Tingkat depresi", "Harga diri", "Dukungan sosial", "Tingkat kecemasan", "Perundungan (bullying)"]' data-values='[14.7, 8.0, 7.1, 6.6, 6.5, 6.5, 6.3, 5.9, 5.9, 5.1]'></canvas></div>
+    </div>
+  </div>
+  
+</section>
+</section><section class="view wrap" id="v-prediksi" hidden>
+<h1 class="page-title">Prediksi tingkat stres</h1>
+
+
+
+<p class="alert" id="alert-js" hidden></p>
+
+
+<section class="panel">
+  <h2>Data mahasiswa</h2>
+  <p class="muted">Setelah disimpan, hasil lengkap beserta saran otomatis dibuka di tab baru.</p>
+  <form method="post" action="/prediksi" id="form-prediksi">
+    <div class="grid" style="margin-bottom:1rem">
+  <label>Nama lengkap<input name="nama_mahasiswa" required maxlength="100" value=""></label>
+  <label>NIM<input name="nim" required maxlength="20" value=""></label>
+</div>
+<p class="skala-info">Jawab setiap pertanyaan dengan angka 1 sampai 5 yang paling menggambarkan kondisi Anda akhir-akhir ini.</p>
+<p class="progress" id="progress" aria-live="polite">0 dari 20 pertanyaan terjawab</p>
+
+<fieldset class="q">
+  <legend><span class="no">1.</span> Seberapa sering Anda merasa cemas, gelisah, atau sulit rileks akhir-akhir ini?</legend>
+  <div class="skala">
+    
+    <label class="opt"><input type="radio" name="anxiety_level" value="1" required ><span>1</span></label>
+    
+    <label class="opt"><input type="radio" name="anxiety_level" value="2" required ><span>2</span></label>
+    
+    <label class="opt"><input type="radio" name="anxiety_level" value="3" required ><span>3</span></label>
+    
+    <label class="opt"><input type="radio" name="anxiety_level" value="4" required ><span>4</span></label>
+    
+    <label class="opt"><input type="radio" name="anxiety_level" value="5" required ><span>5</span></label>
+    
+  </div>
+  <div class="anchor"><span>1 = Tidak pernah</span><span>5 = Hampir setiap hari</span></div>
+</fieldset>
+
+<fieldset class="q">
+  <legend><span class="no">2.</span> Seberapa percaya diri dan puas Anda terhadap diri sendiri?</legend>
+  <div class="skala">
+    
+    <label class="opt"><input type="radio" name="self_esteem" value="1" required ><span>1</span></label>
+    
+    <label class="opt"><input type="radio" name="self_esteem" value="2" required ><span>2</span></label>
+    
+    <label class="opt"><input type="radio" name="self_esteem" value="3" required ><span>3</span></label>
+    
+    <label class="opt"><input type="radio" name="self_esteem" value="4" required ><span>4</span></label>
+    
+    <label class="opt"><input type="radio" name="self_esteem" value="5" required ><span>5</span></label>
+    
+  </div>
+  <div class="anchor"><span>1 = Sangat tidak percaya diri</span><span>5 = Sangat percaya diri</span></div>
+</fieldset>
+
+<fieldset class="q">
+  <legend><span class="no">3.</span> Apakah Anda pernah atau sedang mengalami gangguan kesehatan mental (misalnya kecemasan atau depresi)?</legend>
+  <div class="skala">
+    
+    <label class="opt"><input type="radio" name="mental_health_history" value="1" required ><span>1</span></label>
+    
+    <label class="opt"><input type="radio" name="mental_health_history" value="2" required ><span>2</span></label>
+    
+    <label class="opt"><input type="radio" name="mental_health_history" value="3" required ><span>3</span></label>
+    
+    <label class="opt"><input type="radio" name="mental_health_history" value="4" required ><span>4</span></label>
+    
+    <label class="opt"><input type="radio" name="mental_health_history" value="5" required ><span>5</span></label>
+    
+  </div>
+  <div class="anchor"><span>1 = Tidak pernah</span><span>5 = Sedang mengalami</span></div>
+</fieldset>
+
+<fieldset class="q">
+  <legend><span class="no">4.</span> Seberapa sering Anda merasa sedih, murung, atau kehilangan minat pada hal yang biasa Anda sukai?</legend>
+  <div class="skala">
+    
+    <label class="opt"><input type="radio" name="depression" value="1" required ><span>1</span></label>
+    
+    <label class="opt"><input type="radio" name="depression" value="2" required ><span>2</span></label>
+    
+    <label class="opt"><input type="radio" name="depression" value="3" required ><span>3</span></label>
+    
+    <label class="opt"><input type="radio" name="depression" value="4" required ><span>4</span></label>
+    
+    <label class="opt"><input type="radio" name="depression" value="5" required ><span>5</span></label>
+    
+  </div>
+  <div class="anchor"><span>1 = Tidak pernah</span><span>5 = Hampir setiap hari</span></div>
+</fieldset>
+
+<fieldset class="q">
+  <legend><span class="no">5.</span> Seberapa sering Anda mengalami sakit kepala?</legend>
+  <div class="skala">
+    
+    <label class="opt"><input type="radio" name="headache" value="1" required ><span>1</span></label>
+    
+    <label class="opt"><input type="radio" name="headache" value="2" required ><span>2</span></label>
+    
+    <label class="opt"><input type="radio" name="headache" value="3" required ><span>3</span></label>
+    
+    <label class="opt"><input type="radio" name="headache" value="4" required ><span>4</span></label>
+    
+    <label class="opt"><input type="radio" name="headache" value="5" required ><span>5</span></label>
+    
+  </div>
+  <div class="anchor"><span>1 = Tidak pernah</span><span>5 = Sangat sering</span></div>
+</fieldset>
+
+<fieldset class="q">
+  <legend><span class="no">6.</span> Bagaimana tekanan darah Anda menurut pemeriksaan terakhir?</legend>
+  <div class="skala">
+    
+    <label class="opt"><input type="radio" name="blood_pressure" value="1" required ><span>1</span></label>
+    
+    <label class="opt"><input type="radio" name="blood_pressure" value="2" required ><span>2</span></label>
+    
+    <label class="opt"><input type="radio" name="blood_pressure" value="3" required ><span>3</span></label>
+    
+    <label class="opt"><input type="radio" name="blood_pressure" value="4" required ><span>4</span></label>
+    
+    <label class="opt"><input type="radio" name="blood_pressure" value="5" required ><span>5</span></label>
+    
+  </div>
+  <div class="anchor"><span>1 = Rendah</span><span>3 = Normal</span><span>5 = Tinggi</span></div>
+</fieldset>
+
+<fieldset class="q">
+  <legend><span class="no">7.</span> Bagaimana kualitas tidur Anda?</legend>
+  <div class="skala">
+    
+    <label class="opt"><input type="radio" name="sleep_quality" value="1" required ><span>1</span></label>
+    
+    <label class="opt"><input type="radio" name="sleep_quality" value="2" required ><span>2</span></label>
+    
+    <label class="opt"><input type="radio" name="sleep_quality" value="3" required ><span>3</span></label>
+    
+    <label class="opt"><input type="radio" name="sleep_quality" value="4" required ><span>4</span></label>
+    
+    <label class="opt"><input type="radio" name="sleep_quality" value="5" required ><span>5</span></label>
+    
+  </div>
+  <div class="anchor"><span>1 = Sangat buruk</span><span>5 = Sangat baik</span></div>
+</fieldset>
+
+<fieldset class="q">
+  <legend><span class="no">8.</span> Seberapa sering Anda mengalami sesak atau gangguan pernapasan?</legend>
+  <div class="skala">
+    
+    <label class="opt"><input type="radio" name="breathing_problem" value="1" required ><span>1</span></label>
+    
+    <label class="opt"><input type="radio" name="breathing_problem" value="2" required ><span>2</span></label>
+    
+    <label class="opt"><input type="radio" name="breathing_problem" value="3" required ><span>3</span></label>
+    
+    <label class="opt"><input type="radio" name="breathing_problem" value="4" required ><span>4</span></label>
+    
+    <label class="opt"><input type="radio" name="breathing_problem" value="5" required ><span>5</span></label>
+    
+  </div>
+  <div class="anchor"><span>1 = Tidak pernah</span><span>5 = Sangat sering</span></div>
+</fieldset>
+
+<fieldset class="q">
+  <legend><span class="no">9.</span> Seberapa bising lingkungan tempat Anda belajar dan beristirahat?</legend>
+  <div class="skala">
+    
+    <label class="opt"><input type="radio" name="noise_level" value="1" required ><span>1</span></label>
+    
+    <label class="opt"><input type="radio" name="noise_level" value="2" required ><span>2</span></label>
+    
+    <label class="opt"><input type="radio" name="noise_level" value="3" required ><span>3</span></label>
+    
+    <label class="opt"><input type="radio" name="noise_level" value="4" required ><span>4</span></label>
+    
+    <label class="opt"><input type="radio" name="noise_level" value="5" required ><span>5</span></label>
+    
+  </div>
+  <div class="anchor"><span>1 = Sangat tenang</span><span>5 = Sangat bising</span></div>
+</fieldset>
+
+<fieldset class="q">
+  <legend><span class="no">10.</span> Bagaimana kondisi tempat tinggal Anda (kenyamanan, kebersihan, fasilitas)?</legend>
+  <div class="skala">
+    
+    <label class="opt"><input type="radio" name="living_conditions" value="1" required ><span>1</span></label>
+    
+    <label class="opt"><input type="radio" name="living_conditions" value="2" required ><span>2</span></label>
+    
+    <label class="opt"><input type="radio" name="living_conditions" value="3" required ><span>3</span></label>
+    
+    <label class="opt"><input type="radio" name="living_conditions" value="4" required ><span>4</span></label>
+    
+    <label class="opt"><input type="radio" name="living_conditions" value="5" required ><span>5</span></label>
+    
+  </div>
+  <div class="anchor"><span>1 = Sangat buruk</span><span>5 = Sangat baik</span></div>
+</fieldset>
+
+<fieldset class="q">
+  <legend><span class="no">11.</span> Seberapa aman Anda merasa di lingkungan tempat tinggal dan kampus?</legend>
+  <div class="skala">
+    
+    <label class="opt"><input type="radio" name="safety" value="1" required ><span>1</span></label>
+    
+    <label class="opt"><input type="radio" name="safety" value="2" required ><span>2</span></label>
+    
+    <label class="opt"><input type="radio" name="safety" value="3" required ><span>3</span></label>
+    
+    <label class="opt"><input type="radio" name="safety" value="4" required ><span>4</span></label>
+    
+    <label class="opt"><input type="radio" name="safety" value="5" required ><span>5</span></label>
+    
+  </div>
+  <div class="anchor"><span>1 = Sangat tidak aman</span><span>5 = Sangat aman</span></div>
+</fieldset>
+
+<fieldset class="q">
+  <legend><span class="no">12.</span> Seberapa terpenuhi kebutuhan dasar Anda (makan, tempat tinggal, biaya kuliah)?</legend>
+  <div class="skala">
+    
+    <label class="opt"><input type="radio" name="basic_needs" value="1" required ><span>1</span></label>
+    
+    <label class="opt"><input type="radio" name="basic_needs" value="2" required ><span>2</span></label>
+    
+    <label class="opt"><input type="radio" name="basic_needs" value="3" required ><span>3</span></label>
+    
+    <label class="opt"><input type="radio" name="basic_needs" value="4" required ><span>4</span></label>
+    
+    <label class="opt"><input type="radio" name="basic_needs" value="5" required ><span>5</span></label>
+    
+  </div>
+  <div class="anchor"><span>1 = Sangat kurang</span><span>5 = Sangat terpenuhi</span></div>
+</fieldset>
+
+<fieldset class="q">
+  <legend><span class="no">13.</span> Bagaimana Anda menilai prestasi akademik Anda saat ini?</legend>
+  <div class="skala">
+    
+    <label class="opt"><input type="radio" name="academic_performance" value="1" required ><span>1</span></label>
+    
+    <label class="opt"><input type="radio" name="academic_performance" value="2" required ><span>2</span></label>
+    
+    <label class="opt"><input type="radio" name="academic_performance" value="3" required ><span>3</span></label>
+    
+    <label class="opt"><input type="radio" name="academic_performance" value="4" required ><span>4</span></label>
+    
+    <label class="opt"><input type="radio" name="academic_performance" value="5" required ><span>5</span></label>
+    
+  </div>
+  <div class="anchor"><span>1 = Sangat buruk</span><span>5 = Sangat baik</span></div>
+</fieldset>
+
+<fieldset class="q">
+  <legend><span class="no">14.</span> Seberapa berat beban kuliah dan tugas Anda?</legend>
+  <div class="skala">
+    
+    <label class="opt"><input type="radio" name="study_load" value="1" required ><span>1</span></label>
+    
+    <label class="opt"><input type="radio" name="study_load" value="2" required ><span>2</span></label>
+    
+    <label class="opt"><input type="radio" name="study_load" value="3" required ><span>3</span></label>
+    
+    <label class="opt"><input type="radio" name="study_load" value="4" required ><span>4</span></label>
+    
+    <label class="opt"><input type="radio" name="study_load" value="5" required ><span>5</span></label>
+    
+  </div>
+  <div class="anchor"><span>1 = Sangat ringan</span><span>5 = Sangat berat</span></div>
+</fieldset>
+
+<fieldset class="q">
+  <legend><span class="no">15.</span> Bagaimana hubungan Anda dengan dosen?</legend>
+  <div class="skala">
+    
+    <label class="opt"><input type="radio" name="teacher_student_relationship" value="1" required ><span>1</span></label>
+    
+    <label class="opt"><input type="radio" name="teacher_student_relationship" value="2" required ><span>2</span></label>
+    
+    <label class="opt"><input type="radio" name="teacher_student_relationship" value="3" required ><span>3</span></label>
+    
+    <label class="opt"><input type="radio" name="teacher_student_relationship" value="4" required ><span>4</span></label>
+    
+    <label class="opt"><input type="radio" name="teacher_student_relationship" value="5" required ><span>5</span></label>
+    
+  </div>
+  <div class="anchor"><span>1 = Sangat buruk</span><span>5 = Sangat baik</span></div>
+</fieldset>
+
+<fieldset class="q">
+  <legend><span class="no">16.</span> Seberapa besar kekhawatiran Anda tentang karier setelah lulus?</legend>
+  <div class="skala">
+    
+    <label class="opt"><input type="radio" name="future_career_concerns" value="1" required ><span>1</span></label>
+    
+    <label class="opt"><input type="radio" name="future_career_concerns" value="2" required ><span>2</span></label>
+    
+    <label class="opt"><input type="radio" name="future_career_concerns" value="3" required ><span>3</span></label>
+    
+    <label class="opt"><input type="radio" name="future_career_concerns" value="4" required ><span>4</span></label>
+    
+    <label class="opt"><input type="radio" name="future_career_concerns" value="5" required ><span>5</span></label>
+    
+  </div>
+  <div class="anchor"><span>1 = Tidak khawatir</span><span>5 = Sangat khawatir</span></div>
+</fieldset>
+
+<fieldset class="q">
+  <legend><span class="no">17.</span> Seberapa besar dukungan yang Anda terima dari keluarga dan teman?</legend>
+  <div class="skala">
+    
+    <label class="opt"><input type="radio" name="social_support" value="1" required ><span>1</span></label>
+    
+    <label class="opt"><input type="radio" name="social_support" value="2" required ><span>2</span></label>
+    
+    <label class="opt"><input type="radio" name="social_support" value="3" required ><span>3</span></label>
+    
+    <label class="opt"><input type="radio" name="social_support" value="4" required ><span>4</span></label>
+    
+    <label class="opt"><input type="radio" name="social_support" value="5" required ><span>5</span></label>
+    
+  </div>
+  <div class="anchor"><span>1 = Tidak ada</span><span>5 = Sangat besar</span></div>
+</fieldset>
+
+<fieldset class="q">
+  <legend><span class="no">18.</span> Seberapa besar tekanan yang Anda rasakan dari teman sebaya?</legend>
+  <div class="skala">
+    
+    <label class="opt"><input type="radio" name="peer_pressure" value="1" required ><span>1</span></label>
+    
+    <label class="opt"><input type="radio" name="peer_pressure" value="2" required ><span>2</span></label>
+    
+    <label class="opt"><input type="radio" name="peer_pressure" value="3" required ><span>3</span></label>
+    
+    <label class="opt"><input type="radio" name="peer_pressure" value="4" required ><span>4</span></label>
+    
+    <label class="opt"><input type="radio" name="peer_pressure" value="5" required ><span>5</span></label>
+    
+  </div>
+  <div class="anchor"><span>1 = Tidak ada</span><span>5 = Sangat besar</span></div>
+</fieldset>
+
+<fieldset class="q">
+  <legend><span class="no">19.</span> Seberapa padat kegiatan di luar kuliah yang Anda ikuti (organisasi, UKM, kerja paruh waktu)?</legend>
+  <div class="skala">
+    
+    <label class="opt"><input type="radio" name="extracurricular_activities" value="1" required ><span>1</span></label>
+    
+    <label class="opt"><input type="radio" name="extracurricular_activities" value="2" required ><span>2</span></label>
+    
+    <label class="opt"><input type="radio" name="extracurricular_activities" value="3" required ><span>3</span></label>
+    
+    <label class="opt"><input type="radio" name="extracurricular_activities" value="4" required ><span>4</span></label>
+    
+    <label class="opt"><input type="radio" name="extracurricular_activities" value="5" required ><span>5</span></label>
+    
+  </div>
+  <div class="anchor"><span>1 = Tidak ada</span><span>5 = Sangat padat</span></div>
+</fieldset>
+
+<fieldset class="q">
+  <legend><span class="no">20.</span> Seberapa sering Anda mengalami perundungan (bullying)?</legend>
+  <div class="skala">
+    
+    <label class="opt"><input type="radio" name="bullying" value="1" required ><span>1</span></label>
+    
+    <label class="opt"><input type="radio" name="bullying" value="2" required ><span>2</span></label>
+    
+    <label class="opt"><input type="radio" name="bullying" value="3" required ><span>3</span></label>
+    
+    <label class="opt"><input type="radio" name="bullying" value="4" required ><span>4</span></label>
+    
+    <label class="opt"><input type="radio" name="bullying" value="5" required ><span>5</span></label>
+    
+  </div>
+  <div class="anchor"><span>1 = Tidak pernah</span><span>5 = Sangat sering</span></div>
+</fieldset>
+
+    <button class="btn full" type="submit">Prediksi dan simpan</button>
+  </form>
+</section>
+
+<section class="panel" id="riwayat">
+  <h2>Riwayat prediksi (3)</h2>
+
+  
+  <div class="chartbox small">
+    <h3>Distribusi hasil prediksi</h3>
+    <div class="cv"><canvas data-chart="donut" data-labels='["Rendah", "Sedang", "Tinggi"]' data-values='[1, 1, 1]'></canvas></div>
+  </div>
+  
+
+  <form method="get" action="/prediksi#riwayat" class="filter">
+    <input type="search" name="q" placeholder="Cari nama atau NIM" value="" aria-label="Cari nama atau NIM">
+    <select name="hasil" aria-label="Filter hasil">
+      <option value="">Semua hasil</option>
+      <option value="Rendah" >Rendah</option><option value="Sedang" >Sedang</option><option value="Tinggi" >Tinggi</option>
+    </select>
+    <button class="btn btn-sm" type="submit">Cari</button>
+    <a class="link-reset" href="#prediksi">Reset</a>
+    <a class="btn-detail" href="/ekspor-csv?q=&hasil=">Ekspor CSV</a>
+  </form>
+
+  
+  <div class="scroll"><table>
+    <thead><tr><th>No</th><th>Nama</th><th>NIM</th><th>Hasil</th><th>Keyakinan</th><th>Waktu</th><th>Aksi</th></tr></thead>
+    <tbody>
+    
+      <tr>
+        <td>1</td><td>Rina Putri</td><td>2201001</td>
+        <td><span class="tag tinggi">Tinggi</span></td>
+        <td>76.0%</td>
+        <td>02/12/2026 05:52</td>
+        <td class="aksi">
+          <a class="btn-detail" href="#hasil">Detail</a>
+          <a class="btn-detail" href="#edit">Edit</a>
+          <form method="post" action="/hapus/1" class="form-hapus" data-nama="Rina Putri"><button class="btn-del" type="submit">Hapus</button></form>
+        </td>
+      </tr>
+    
+      <tr>
+        <td>2</td><td>Budi Santoso</td><td>2201002</td>
+        <td><span class="tag sedang">Sedang</span></td>
+        <td>100.0%</td>
+        <td>02/12/2026 00:52</td>
+        <td class="aksi">
+          <a class="btn-detail" href="#hasil">Detail</a>
+          <a class="btn-detail" href="#edit">Edit</a>
+          <form method="post" action="/hapus/2" class="form-hapus" data-nama="Budi Santoso"><button class="btn-del" type="submit">Hapus</button></form>
+        </td>
+      </tr>
+    
+      <tr>
+        <td>3</td><td>Dewi Lestari</td><td>2201003</td>
+        <td><span class="tag rendah">Rendah</span></td>
+        <td>94.0%</td>
+        <td>01/12/2026 19:52</td>
+        <td class="aksi">
+          <a class="btn-detail" href="#hasil">Detail</a>
+          <a class="btn-detail" href="#edit">Edit</a>
+          <form method="post" action="/hapus/3" class="form-hapus" data-nama="Dewi Lestari"><button class="btn-del" type="submit">Hapus</button></form>
+        </td>
+      </tr>
+    
+    </tbody></table></div>
+  
+</section>
+</section><section class="view wrap" id="v-hasil" hidden>
+<p class="back"><a href="#prediksi">&larr; Kembali ke riwayat</a></p>
+
+<section class="result tinggi">
+  <p>Hasil untuk Rina Putri (2201001), 02/12/2026 05:52</p>
+  <h2>Stres Tinggi</h2>
+  <p>Stres tergolong tinggi. Pertimbangkan berkonsultasi dengan layanan konseling kampus atau tenaga profesional.</p>
+  <div class="probs">
+    <div class="bar"><span>Rendah</span><div class="track"><i style="width: 14.0%"></i></div><b>14.0%</b></div>
+    <div class="bar"><span>Sedang</span><div class="track"><i style="width: 10.0%"></i></div><b>10.0%</b></div>
+    <div class="bar"><span>Tinggi</span><div class="track"><i style="width: 76.0%"></i></div><b>76.0%</b></div>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Tiga faktor yang paling mendorong hasil</h2>
+  
+  <p class="muted">Dipilih dari fitur yang berbobot besar di model dan nilainya paling menyimpang dari rata-rata data latih.</p>
+  <ol class="faktor">
+    
+    <li>
+      <div><b>Tekanan darah</b> <span class="tag tinggi">Faktor risiko</span></div>
+      <p class="muted">Jawaban Anda: 5 dari 5. Rata-rata data latih: 3.4 dari 5. Bobot fitur ini di model: 14.7%.</p>
+    </li>
+    
+    <li>
+      <div><b>Kualitas tidur</b> <span class="tag tinggi">Faktor risiko</span></div>
+      <p class="muted">Jawaban Anda: 2 dari 5. Rata-rata data latih: 3.1 dari 5. Bobot fitur ini di model: 8.0%.</p>
+    </li>
+    
+    <li>
+      <div><b>Hubungan dengan dosen/guru</b> <span class="tag tinggi">Faktor risiko</span></div>
+      <p class="muted">Jawaban Anda: 2 dari 5. Rata-rata data latih: 3.1 dari 5. Bobot fitur ini di model: 7.1%.</p>
+    </li>
+    
+  </ol>
+  
+</section>
+
+<section class="panel">
+  <h2>Saran otomatis dari sistem AI</h2>
+  <p>Tingkat stres Anda tergolong tinggi. Beberapa langkah di bawah ini layak dimulai sekarang. Faktor yang paling mendorong hasil ini: tekanan darah, kualitas tidur dan hubungan dengan dosen/guru.</p>
+  <p class="alert">Jika Anda merasa sangat tertekan, sulit menjalani aktivitas harian, atau muncul pikiran untuk menyakiti diri sendiri, segera hubungi psikolog, layanan konseling kampus, tenaga kesehatan, atau orang terdekat. Hasil ini adalah skrining awal, bukan diagnosis.</p>
+  <div class="langkah">
+    
+    <article class="risiko">
+      <h3>Tekanan darah</h3>
+      <p>Tekanan darah Anda tidak berada pada kategori normal. Kurangi garam dan kafein, rutin bergerak, dan periksakan ke fasilitas kesehatan.</p>
+    </article>
+    
+    <article class="risiko">
+      <h3>Kualitas tidur</h3>
+      <p>Kualitas tidur Anda kurang baik. Tidur dan bangun di jam yang sama, jauhkan ponsel 30 menit sebelum tidur, dan hindari kafein di sore hari.</p>
+    </article>
+    
+    <article class="risiko">
+      <h3>Hubungan dengan dosen/guru</h3>
+      <p>Hubungan dengan dosen kurang baik. Manfaatkan jam konsultasi, ajukan pertanyaan lewat pesan singkat yang sopan, dan sampaikan kendala lebih awal.</p>
+    </article>
+    
+    <article class="risiko">
+      <h3>Perhatikan juga: Riwayat gangguan mental</h3>
+      <p>Anda memiliki riwayat gangguan mental, sehingga lebih rentan saat tekanan meningkat. Lanjutkan kontrol atau konsultasi berkala dengan psikolog atau psikiater.</p>
+    </article>
+    
+    <article class="risiko">
+      <h3>Perhatikan juga: Sakit kepala</h3>
+      <p>Sakit kepala yang sering bisa dipicu stres, kurang tidur, atau dehidrasi. Minum cukup air, kurangi layar sebelum tidur, dan periksakan ke dokter bila terus berulang.</p>
+    </article>
+    
+    <article class="jaga">
+      <h3>Jangan menghadapi sendiri</h3>
+      <p>Ceritakan kondisi Anda kepada orang yang dipercaya dan manfaatkan layanan konseling kampus atau psikolog.</p>
+    </article>
+    
+  </div>
+  <p class="note">Saran disusun otomatis dari hasil prediksi model dan faktor utamanya. Ini panduan umum, bukan diagnosis atau pengganti konsultasi profesional.</p>
+</section>
+
+<section class="panel">
+  <h2>Jawaban Anda</h2>
+  <ol class="jawaban"><li>Seberapa sering Anda merasa cemas, gelisah, atau sulit rileks akhir-akhir ini? <b class="jwb">4</b></li><li>Seberapa percaya diri dan puas Anda terhadap diri sendiri? <b class="jwb">2</b></li><li>Apakah Anda pernah atau sedang mengalami gangguan kesehatan mental (misalnya kecemasan atau depresi)? <b class="jwb">5</b></li><li>Seberapa sering Anda merasa sedih, murung, atau kehilangan minat pada hal yang biasa Anda sukai? <b class="jwb">3</b></li><li>Seberapa sering Anda mengalami sakit kepala? <b class="jwb">5</b></li><li>Bagaimana tekanan darah Anda menurut pemeriksaan terakhir? <b class="jwb">5</b></li><li>Bagaimana kualitas tidur Anda? <b class="jwb">2</b></li><li>Seberapa sering Anda mengalami sesak atau gangguan pernapasan? <b class="jwb">4</b></li><li>Seberapa bising lingkungan tempat Anda belajar dan beristirahat? <b class="jwb">3</b></li><li>Bagaimana kondisi tempat tinggal Anda (kenyamanan, kebersihan, fasilitas)? <b class="jwb">2</b></li><li>Seberapa aman Anda merasa di lingkungan tempat tinggal dan kampus? <b class="jwb">3</b></li><li>Seberapa terpenuhi kebutuhan dasar Anda (makan, tempat tinggal, biaya kuliah)? <b class="jwb">3</b></li><li>Bagaimana Anda menilai prestasi akademik Anda saat ini? <b class="jwb">2</b></li><li>Seberapa berat beban kuliah dan tugas Anda? <b class="jwb">4</b></li><li>Bagaimana hubungan Anda dengan dosen? <b class="jwb">2</b></li><li>Seberapa besar kekhawatiran Anda tentang karier setelah lulus? <b class="jwb">5</b></li><li>Seberapa besar dukungan yang Anda terima dari keluarga dan teman? <b class="jwb">2</b></li><li>Seberapa besar tekanan yang Anda rasakan dari teman sebaya? <b class="jwb">4</b></li><li>Seberapa padat kegiatan di luar kuliah yang Anda ikuti (organisasi, UKM, kerja paruh waktu)? <b class="jwb">5</b></li><li>Seberapa sering Anda mengalami perundungan (bullying)? <b class="jwb">5</b></li></ol>
+</section>
+
+<div class="actions">
+  <button class="btn" type="button" data-print>Cetak halaman</button>
+  <a class="btn btn-ghost" href="#edit">Edit data</a>
+</div>
+</section><section class="view wrap" id="v-edit" hidden>
+<h1 class="page-title">Edit data mahasiswa</h1>
+
+<section class="panel">
+  <p class="muted">Prediksi dihitung ulang dari data baru setelah Anda menyimpan perubahan.</p>
+  <form method="post" action="/edit/1">
+    <div class="grid" style="margin-bottom:1rem">
+  <label>Nama lengkap<input name="nama_mahasiswa" required maxlength="100" value="Rina Putri"></label>
+  <label>NIM<input name="nim" required maxlength="20" value="2201001"></label>
+</div>
+<p class="skala-info">Jawab setiap pertanyaan dengan angka 1 sampai 5 yang paling menggambarkan kondisi Anda akhir-akhir ini.</p>
+<p class="progress" id="progress" aria-live="polite">0 dari 20 pertanyaan terjawab</p>
+
+<fieldset class="q">
+  <legend><span class="no">1.</span> Seberapa sering Anda merasa cemas, gelisah, atau sulit rileks akhir-akhir ini?</legend>
+  <div class="skala">
+    
+    <label class="opt"><input type="radio" name="anxiety_level" value="1" required ><span>1</span></label>
+    
+    <label class="opt"><input type="radio" name="anxiety_level" value="2" required ><span>2</span></label>
+    
+    <label class="opt"><input type="radio" name="anxiety_level" value="3" required ><span>3</span></label>
+    
+    <label class="opt"><input type="radio" name="anxiety_level" value="4" required checked><span>4</span></label>
+    
+    <label class="opt"><input type="radio" name="anxiety_level" value="5" required ><span>5</span></label>
+    
+  </div>
+  <div class="anchor"><span>1 = Tidak pernah</span><span>5 = Hampir setiap hari</span></div>
+</fieldset>
+
+<fieldset class="q">
+  <legend><span class="no">2.</span> Seberapa percaya diri dan puas Anda terhadap diri sendiri?</legend>
+  <div class="skala">
+    
+    <label class="opt"><input type="radio" name="self_esteem" value="1" required ><span>1</span></label>
+    
+    <label class="opt"><input type="radio" name="self_esteem" value="2" required checked><span>2</span></label>
+    
+    <label class="opt"><input type="radio" name="self_esteem" value="3" required ><span>3</span></label>
+    
+    <label class="opt"><input type="radio" name="self_esteem" value="4" required ><span>4</span></label>
+    
+    <label class="opt"><input type="radio" name="self_esteem" value="5" required ><span>5</span></label>
+    
+  </div>
+  <div class="anchor"><span>1 = Sangat tidak percaya diri</span><span>5 = Sangat percaya diri</span></div>
+</fieldset>
+
+<fieldset class="q">
+  <legend><span class="no">3.</span> Apakah Anda pernah atau sedang mengalami gangguan kesehatan mental (misalnya kecemasan atau depresi)?</legend>
+  <div class="skala">
+    
+    <label class="opt"><input type="radio" name="mental_health_history" value="1" required ><span>1</span></label>
+    
+    <label class="opt"><input type="radio" name="mental_health_history" value="2" required ><span>2</span></label>
+    
+    <label class="opt"><input type="radio" name="mental_health_history" value="3" required ><span>3</span></label>
+    
+    <label class="opt"><input type="radio" name="mental_health_history" value="4" required ><span>4</span></label>
+    
+    <label class="opt"><input type="radio" name="mental_health_history" value="5" required checked><span>5</span></label>
+    
+  </div>
+  <div class="anchor"><span>1 = Tidak pernah</span><span>5 = Sedang mengalami</span></div>
+</fieldset>
+
+<fieldset class="q">
+  <legend><span class="no">4.</span> Seberapa sering Anda merasa sedih, murung, atau kehilangan minat pada hal yang biasa Anda sukai?</legend>
+  <div class="skala">
+    
+    <label class="opt"><input type="radio" name="depression" value="1" required ><span>1</span></label>
+    
+    <label class="opt"><input type="radio" name="depression" value="2" required ><span>2</span></label>
+    
+    <label class="opt"><input type="radio" name="depression" value="3" required checked><span>3</span></label>
+    
+    <label class="opt"><input type="radio" name="depression" value="4" required ><span>4</span></label>
+    
+    <label class="opt"><input type="radio" name="depression" value="5" required ><span>5</span></label>
+    
+  </div>
+  <div class="anchor"><span>1 = Tidak pernah</span><span>5 = Hampir setiap hari</span></div>
+</fieldset>
+
+<fieldset class="q">
+  <legend><span class="no">5.</span> Seberapa sering Anda mengalami sakit kepala?</legend>
+  <div class="skala">
+    
+    <label class="opt"><input type="radio" name="headache" value="1" required ><span>1</span></label>
+    
+    <label class="opt"><input type="radio" name="headache" value="2" required ><span>2</span></label>
+    
+    <label class="opt"><input type="radio" name="headache" value="3" required ><span>3</span></label>
+    
+    <label class="opt"><input type="radio" name="headache" value="4" required ><span>4</span></label>
+    
+    <label class="opt"><input type="radio" name="headache" value="5" required checked><span>5</span></label>
+    
+  </div>
+  <div class="anchor"><span>1 = Tidak pernah</span><span>5 = Sangat sering</span></div>
+</fieldset>
+
+<fieldset class="q">
+  <legend><span class="no">6.</span> Bagaimana tekanan darah Anda menurut pemeriksaan terakhir?</legend>
+  <div class="skala">
+    
+    <label class="opt"><input type="radio" name="blood_pressure" value="1" required ><span>1</span></label>
+    
+    <label class="opt"><input type="radio" name="blood_pressure" value="2" required ><span>2</span></label>
+    
+    <label class="opt"><input type="radio" name="blood_pressure" value="3" required ><span>3</span></label>
+    
+    <label class="opt"><input type="radio" name="blood_pressure" value="4" required ><span>4</span></label>
+    
+    <label class="opt"><input type="radio" name="blood_pressure" value="5" required checked><span>5</span></label>
+    
+  </div>
+  <div class="anchor"><span>1 = Rendah</span><span>3 = Normal</span><span>5 = Tinggi</span></div>
+</fieldset>
+
+<fieldset class="q">
+  <legend><span class="no">7.</span> Bagaimana kualitas tidur Anda?</legend>
+  <div class="skala">
+    
+    <label class="opt"><input type="radio" name="sleep_quality" value="1" required ><span>1</span></label>
+    
+    <label class="opt"><input type="radio" name="sleep_quality" value="2" required checked><span>2</span></label>
+    
+    <label class="opt"><input type="radio" name="sleep_quality" value="3" required ><span>3</span></label>
+    
+    <label class="opt"><input type="radio" name="sleep_quality" value="4" required ><span>4</span></label>
+    
+    <label class="opt"><input type="radio" name="sleep_quality" value="5" required ><span>5</span></label>
+    
+  </div>
+  <div class="anchor"><span>1 = Sangat buruk</span><span>5 = Sangat baik</span></div>
+</fieldset>
+
+<fieldset class="q">
+  <legend><span class="no">8.</span> Seberapa sering Anda mengalami sesak atau gangguan pernapasan?</legend>
+  <div class="skala">
+    
+    <label class="opt"><input type="radio" name="breathing_problem" value="1" required ><span>1</span></label>
+    
+    <label class="opt"><input type="radio" name="breathing_problem" value="2" required ><span>2</span></label>
+    
+    <label class="opt"><input type="radio" name="breathing_problem" value="3" required ><span>3</span></label>
+    
+    <label class="opt"><input type="radio" name="breathing_problem" value="4" required checked><span>4</span></label>
+    
+    <label class="opt"><input type="radio" name="breathing_problem" value="5" required ><span>5</span></label>
+    
+  </div>
+  <div class="anchor"><span>1 = Tidak pernah</span><span>5 = Sangat sering</span></div>
+</fieldset>
+
+<fieldset class="q">
+  <legend><span class="no">9.</span> Seberapa bising lingkungan tempat Anda belajar dan beristirahat?</legend>
+  <div class="skala">
+    
+    <label class="opt"><input type="radio" name="noise_level" value="1" required ><span>1</span></label>
+    
+    <label class="opt"><input type="radio" name="noise_level" value="2" required ><span>2</span></label>
+    
+    <label class="opt"><input type="radio" name="noise_level" value="3" required checked><span>3</span></label>
+    
+    <label class="opt"><input type="radio" name="noise_level" value="4" required ><span>4</span></label>
+    
+    <label class="opt"><input type="radio" name="noise_level" value="5" required ><span>5</span></label>
+    
+  </div>
+  <div class="anchor"><span>1 = Sangat tenang</span><span>5 = Sangat bising</span></div>
+</fieldset>
+
+<fieldset class="q">
+  <legend><span class="no">10.</span> Bagaimana kondisi tempat tinggal Anda (kenyamanan, kebersihan, fasilitas)?</legend>
+  <div class="skala">
+    
+    <label class="opt"><input type="radio" name="living_conditions" value="1" required ><span>1</span></label>
+    
+    <label class="opt"><input type="radio" name="living_conditions" value="2" required checked><span>2</span></label>
+    
+    <label class="opt"><input type="radio" name="living_conditions" value="3" required ><span>3</span></label>
+    
+    <label class="opt"><input type="radio" name="living_conditions" value="4" required ><span>4</span></label>
+    
+    <label class="opt"><input type="radio" name="living_conditions" value="5" required ><span>5</span></label>
+    
+  </div>
+  <div class="anchor"><span>1 = Sangat buruk</span><span>5 = Sangat baik</span></div>
+</fieldset>
+
+<fieldset class="q">
+  <legend><span class="no">11.</span> Seberapa aman Anda merasa di lingkungan tempat tinggal dan kampus?</legend>
+  <div class="skala">
+    
+    <label class="opt"><input type="radio" name="safety" value="1" required ><span>1</span></label>
+    
+    <label class="opt"><input type="radio" name="safety" value="2" required ><span>2</span></label>
+    
+    <label class="opt"><input type="radio" name="safety" value="3" required checked><span>3</span></label>
+    
+    <label class="opt"><input type="radio" name="safety" value="4" required ><span>4</span></label>
+    
+    <label class="opt"><input type="radio" name="safety" value="5" required ><span>5</span></label>
+    
+  </div>
+  <div class="anchor"><span>1 = Sangat tidak aman</span><span>5 = Sangat aman</span></div>
+</fieldset>
+
+<fieldset class="q">
+  <legend><span class="no">12.</span> Seberapa terpenuhi kebutuhan dasar Anda (makan, tempat tinggal, biaya kuliah)?</legend>
+  <div class="skala">
+    
+    <label class="opt"><input type="radio" name="basic_needs" value="1" required ><span>1</span></label>
+    
+    <label class="opt"><input type="radio" name="basic_needs" value="2" required ><span>2</span></label>
+    
+    <label class="opt"><input type="radio" name="basic_needs" value="3" required checked><span>3</span></label>
+    
+    <label class="opt"><input type="radio" name="basic_needs" value="4" required ><span>4</span></label>
+    
+    <label class="opt"><input type="radio" name="basic_needs" value="5" required ><span>5</span></label>
+    
+  </div>
+  <div class="anchor"><span>1 = Sangat kurang</span><span>5 = Sangat terpenuhi</span></div>
+</fieldset>
+
+<fieldset class="q">
+  <legend><span class="no">13.</span> Bagaimana Anda menilai prestasi akademik Anda saat ini?</legend>
+  <div class="skala">
+    
+    <label class="opt"><input type="radio" name="academic_performance" value="1" required ><span>1</span></label>
+    
+    <label class="opt"><input type="radio" name="academic_performance" value="2" required checked><span>2</span></label>
+    
+    <label class="opt"><input type="radio" name="academic_performance" value="3" required ><span>3</span></label>
+    
+    <label class="opt"><input type="radio" name="academic_performance" value="4" required ><span>4</span></label>
+    
+    <label class="opt"><input type="radio" name="academic_performance" value="5" required ><span>5</span></label>
+    
+  </div>
+  <div class="anchor"><span>1 = Sangat buruk</span><span>5 = Sangat baik</span></div>
+</fieldset>
+
+<fieldset class="q">
+  <legend><span class="no">14.</span> Seberapa berat beban kuliah dan tugas Anda?</legend>
+  <div class="skala">
+    
+    <label class="opt"><input type="radio" name="study_load" value="1" required ><span>1</span></label>
+    
+    <label class="opt"><input type="radio" name="study_load" value="2" required ><span>2</span></label>
+    
+    <label class="opt"><input type="radio" name="study_load" value="3" required ><span>3</span></label>
+    
+    <label class="opt"><input type="radio" name="study_load" value="4" required checked><span>4</span></label>
+    
+    <label class="opt"><input type="radio" name="study_load" value="5" required ><span>5</span></label>
+    
+  </div>
+  <div class="anchor"><span>1 = Sangat ringan</span><span>5 = Sangat berat</span></div>
+</fieldset>
+
+<fieldset class="q">
+  <legend><span class="no">15.</span> Bagaimana hubungan Anda dengan dosen?</legend>
+  <div class="skala">
+    
+    <label class="opt"><input type="radio" name="teacher_student_relationship" value="1" required ><span>1</span></label>
+    
+    <label class="opt"><input type="radio" name="teacher_student_relationship" value="2" required checked><span>2</span></label>
+    
+    <label class="opt"><input type="radio" name="teacher_student_relationship" value="3" required ><span>3</span></label>
+    
+    <label class="opt"><input type="radio" name="teacher_student_relationship" value="4" required ><span>4</span></label>
+    
+    <label class="opt"><input type="radio" name="teacher_student_relationship" value="5" required ><span>5</span></label>
+    
+  </div>
+  <div class="anchor"><span>1 = Sangat buruk</span><span>5 = Sangat baik</span></div>
+</fieldset>
+
+<fieldset class="q">
+  <legend><span class="no">16.</span> Seberapa besar kekhawatiran Anda tentang karier setelah lulus?</legend>
+  <div class="skala">
+    
+    <label class="opt"><input type="radio" name="future_career_concerns" value="1" required ><span>1</span></label>
+    
+    <label class="opt"><input type="radio" name="future_career_concerns" value="2" required ><span>2</span></label>
+    
+    <label class="opt"><input type="radio" name="future_career_concerns" value="3" required ><span>3</span></label>
+    
+    <label class="opt"><input type="radio" name="future_career_concerns" value="4" required ><span>4</span></label>
+    
+    <label class="opt"><input type="radio" name="future_career_concerns" value="5" required checked><span>5</span></label>
+    
+  </div>
+  <div class="anchor"><span>1 = Tidak khawatir</span><span>5 = Sangat khawatir</span></div>
+</fieldset>
+
+<fieldset class="q">
+  <legend><span class="no">17.</span> Seberapa besar dukungan yang Anda terima dari keluarga dan teman?</legend>
+  <div class="skala">
+    
+    <label class="opt"><input type="radio" name="social_support" value="1" required ><span>1</span></label>
+    
+    <label class="opt"><input type="radio" name="social_support" value="2" required checked><span>2</span></label>
+    
+    <label class="opt"><input type="radio" name="social_support" value="3" required ><span>3</span></label>
+    
+    <label class="opt"><input type="radio" name="social_support" value="4" required ><span>4</span></label>
+    
+    <label class="opt"><input type="radio" name="social_support" value="5" required ><span>5</span></label>
+    
+  </div>
+  <div class="anchor"><span>1 = Tidak ada</span><span>5 = Sangat besar</span></div>
+</fieldset>
+
+<fieldset class="q">
+  <legend><span class="no">18.</span> Seberapa besar tekanan yang Anda rasakan dari teman sebaya?</legend>
+  <div class="skala">
+    
+    <label class="opt"><input type="radio" name="peer_pressure" value="1" required ><span>1</span></label>
+    
+    <label class="opt"><input type="radio" name="peer_pressure" value="2" required ><span>2</span></label>
+    
+    <label class="opt"><input type="radio" name="peer_pressure" value="3" required ><span>3</span></label>
+    
+    <label class="opt"><input type="radio" name="peer_pressure" value="4" required checked><span>4</span></label>
+    
+    <label class="opt"><input type="radio" name="peer_pressure" value="5" required ><span>5</span></label>
+    
+  </div>
+  <div class="anchor"><span>1 = Tidak ada</span><span>5 = Sangat besar</span></div>
+</fieldset>
+
+<fieldset class="q">
+  <legend><span class="no">19.</span> Seberapa padat kegiatan di luar kuliah yang Anda ikuti (organisasi, UKM, kerja paruh waktu)?</legend>
+  <div class="skala">
+    
+    <label class="opt"><input type="radio" name="extracurricular_activities" value="1" required ><span>1</span></label>
+    
+    <label class="opt"><input type="radio" name="extracurricular_activities" value="2" required ><span>2</span></label>
+    
+    <label class="opt"><input type="radio" name="extracurricular_activities" value="3" required ><span>3</span></label>
+    
+    <label class="opt"><input type="radio" name="extracurricular_activities" value="4" required ><span>4</span></label>
+    
+    <label class="opt"><input type="radio" name="extracurricular_activities" value="5" required checked><span>5</span></label>
+    
+  </div>
+  <div class="anchor"><span>1 = Tidak ada</span><span>5 = Sangat padat</span></div>
+</fieldset>
+
+<fieldset class="q">
+  <legend><span class="no">20.</span> Seberapa sering Anda mengalami perundungan (bullying)?</legend>
+  <div class="skala">
+    
+    <label class="opt"><input type="radio" name="bullying" value="1" required ><span>1</span></label>
+    
+    <label class="opt"><input type="radio" name="bullying" value="2" required ><span>2</span></label>
+    
+    <label class="opt"><input type="radio" name="bullying" value="3" required ><span>3</span></label>
+    
+    <label class="opt"><input type="radio" name="bullying" value="4" required ><span>4</span></label>
+    
+    <label class="opt"><input type="radio" name="bullying" value="5" required checked><span>5</span></label>
+    
+  </div>
+  <div class="anchor"><span>1 = Tidak pernah</span><span>5 = Sangat sering</span></div>
+</fieldset>
+
+    <div class="actions full">
+      <button class="btn" type="submit">Simpan perubahan</button>
+      <a class="btn btn-ghost" href="#prediksi">Batal</a>
+    </div>
+  </form>
+</section>
+</section><section class="view wrap" id="v-kontak" hidden>
+<h1 class="page-title">Tim pembuat</h1>
+<p class="lead">Website ini dibuat untuk tugas UAS Pemrograman Web Framework dengan studi kasus prediksi tingkat stres dan kesehatan mental mahasiswa.</p>
+<div class="team">
+  
+  <article class="panel">
+    <h2>Nama Anggota 1</h2>
+    <dl><dt>NIM</dt><dd>123456789</dd><dt>Peran</dt><dd>Ketua & Machine Learning</dd><dt>Kontak</dt><dd><a href="mailto:anggota1@email.com">anggota1@email.com</a></dd></dl>
+  </article>
+  
+  <article class="panel">
+    <h2>Nama Anggota 2</h2>
+    <dl><dt>NIM</dt><dd>123456790</dd><dt>Peran</dt><dd>Backend & Database</dd><dt>Kontak</dt><dd><a href="mailto:anggota2@email.com">anggota2@email.com</a></dd></dl>
+  </article>
+  
+  <article class="panel">
+    <h2>Nama Anggota 3</h2>
+    <dl><dt>NIM</dt><dd>123456791</dd><dt>Peran</dt><dd>Frontend & UI</dd><dt>Kontak</dt><dd><a href="mailto:anggota3@email.com">anggota3@email.com</a></dd></dl>
+  </article>
+  
+</div>
+</section>
+<footer class="foot">Proyek UAS Pemrograman Web Framework. Hasil prediksi bukan diagnosis medis.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>// Grafik Chart.js: donut (distribusi kelas) dan bar horizontal (fitur penting)
+function initCharts(root) {
+  if (typeof Chart === "undefined") return;
+  var css = getComputedStyle(document.documentElement);
+  var v = function (n, d) { return css.getPropertyValue(n).trim() || d; };
+  Chart.defaults.color = v("--muted", "#5e6f6c");
+  Chart.defaults.font.family = '"Public Sans", system-ui, sans-serif';
+  var WARNA = { Rendah: "#2f7d4f", Sedang: "#d9972b", Tinggi: "#b3382c" };
+
+  (root || document).querySelectorAll("canvas[data-chart]").forEach(function (el) {
+    if (el.dataset.ready) return;
+    el.dataset.ready = "1";
+    var labels = JSON.parse(el.dataset.labels), values = JSON.parse(el.dataset.values);
+    if (el.dataset.chart === "donut") {
+      new Chart(el, {
+        type: "doughnut",
+        data: { labels: labels, datasets: [{ data: values,
+          backgroundColor: labels.map(function (l) { return WARNA[l] || "#1b6b66"; }),
+          borderColor: v("--card", "#fff"), borderWidth: 2 }] },
+        options: { maintainAspectRatio: false, cutout: "58%",
+          plugins: { legend: { position: "bottom" } } }
+      });
+    } else {
+      new Chart(el, {
+        type: "bar",
+        data: { labels: labels, datasets: [{ data: values, backgroundColor: v("--teal", "#1b6b66"), borderRadius: 4 }] },
+        options: { indexAxis: "y", maintainAspectRatio: false,
+          plugins: { legend: { display: false },
+                     tooltip: { callbacks: { label: function (c) { return c.parsed.x + "%"; } } } },
+          scales: { x: { grid: { color: v("--line", "#d9e2e0") } }, y: { grid: { display: false } } } }
+      });
+    }
+  });
+}
+document.addEventListener("DOMContentLoaded", function () { initCharts(document); });
+</script>
+<script>
+// Setiap tampilan punya form sendiri: beri nama radio unik per tampilan
+document.querySelectorAll(".view").forEach(function(v){v.querySelectorAll("input[type=radio]").forEach(function(r){r.name=v.id+"_"+r.name})});
+function hitungJawab(el){var p=el.querySelector(".progress");if(!p)return;var q=el.querySelectorAll("fieldset.q"),n=0;q.forEach(function(x){if(x.querySelector("input:checked"))n++});p.textContent=n+" dari "+q.length+" pertanyaan terjawab"}
+function show(){var h=(location.hash||"#beranda").slice(1);var el=document.getElementById("v-"+h);if(!el){h="beranda";el=document.getElementById("v-beranda")}
+document.querySelectorAll(".view").forEach(function(v){v.hidden=v.id!=="v-"+h});
+var nav=h==="hasil"||h==="edit"?"prediksi":h;document.querySelectorAll("nav a").forEach(function(a){a.classList.toggle("on",a.dataset.v===nav)});
+window.scrollTo(0,0);initCharts(el);hitungJawab(el)}
+window.addEventListener("hashchange",show);show();
+document.addEventListener("change",function(e){var v=e.target.closest(".view");if(v)hitungJawab(v)});
+document.querySelectorAll("form").forEach(function(f){f.addEventListener("submit",function(e){e.preventDefault();
+if(f.classList.contains("form-hapus")){if(confirm("Hapus riwayat prediksi milik "+(f.dataset.nama||"data ini")+"? Tindakan ini tidak dapat dibatalkan."))alert("Pratinjau: data tidak benar-benar dihapus.")}
+else if(f.id==="form-prediksi"||f.action.indexOf("/edit/")>-1){location.hash="hasil"}
+else alert("Pratinjau: pencarian tidak aktif di sini.")})});
+document.querySelectorAll("a[href^='/ekspor']").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();alert("Pratinjau: ekspor CSV tidak aktif di sini.")})});
+document.querySelectorAll("[data-print]").forEach(function(b){b.addEventListener("click",function(){window.print()})});
+</script></body></html>

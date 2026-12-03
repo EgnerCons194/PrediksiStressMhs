@@ -1,0 +1,17 @@
+<div class="grid" style="margin-bottom:1rem">
+  <label>Nama lengkap<input name="nama_mahasiswa" required maxlength="100" value="{{ form.get('nama_mahasiswa', '') }}"></label>
+  <label>NIM<input name="nim" required maxlength="20" value="{{ form.get('nim', '') }}"></label>
+</div>
+<p class="skala-info">Jawab setiap pertanyaan dengan angka 1 sampai 5 yang paling menggambarkan kondisi Anda akhir-akhir ini.</p>
+<p class="progress" id="progress" aria-live="polite">0 dari {{ fitur|length }} pertanyaan terjawab</p>
+{% for f in fitur %}
+<fieldset class="q">
+  <legend><span class="no">{{ loop.index }}.</span> {{ f.tanya }}</legend>
+  <div class="skala">
+    {% for n in range(1, 6) %}
+    <label class="opt"><input type="radio" name="{{ f.key }}" value="{{ n }}" required {{ 'checked' if form.get(f.key)|string == n|string }}><span>{{ n }}</span></label>
+    {% endfor %}
+  </div>
+  <div class="anchor"><span>1 = {{ f.rendah }}</span>{% if f.tengah %}<span>3 = {{ f.tengah }}</span>{% endif %}<span>5 = {{ f.tinggi }}</span></div>
+</fieldset>
+{% endfor %}

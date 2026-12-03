@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Kontak{% endblock %}
+{% block content %}
+<h1 class="page-title">Tim pembuat</h1>
+<p class="lead">Website ini dibuat untuk tugas UAS Pemrograman Web Framework dengan studi kasus prediksi tingkat stres dan kesehatan mental mahasiswa.</p>
+<div class="team">
+  {% for a in anggota %}
+  <article class="panel">
+    <h2>{{ a.nama }}</h2>
+    <dl><dt>NIM</dt><dd>{{ a.nim }}</dd><dt>Peran</dt><dd>{{ a.peran }}</dd><dt>Kontak</dt><dd><a href="mailto:{{ a.kontak }}">{{ a.kontak }}</a></dd></dl>
+  </article>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Prediksi{% endblock %}
+{% block content %}
+<h1 class="page-title">Prediksi tingkat stres</h1>
+
+{% if not model_siap %}<p class="alert">Model belum ada. Jalankan <code>python train_model.py</code> lalu restart server.</p>{% endif %}
+{% if error %}<p class="alert">{{ error }}</p>{% endif %}
+<p class="alert" id="alert-js" hidden></p>
+{% if pesan %}<p class="ok">{{ pesan }}</p>{% endif %}
+
+<section class="panel">
+  <h2>Data mahasiswa</h2>
+  <p class="muted">Setelah disimpan, hasil lengkap beserta saran otomatis dibuka di tab baru.</p>
+  <form method="post" action="/prediksi" id="form-prediksi">
+    {% include "_form_fields.html" %}
+    <button class="btn full" type="submit">Prediksi dan simpan</button>
+  </form>
+</section>
+
+<section class="panel" id="riwayat">
+  <h2>Riwayat prediksi ({{ riwayat|length }})</h2>
+
+  {% if dist_values|sum > 0 %}
+  <div class="chartbox small">
+    <h3>Distribusi hasil prediksi</h3>
+    <div class="cv"><canvas data-chart="donut" data-labels='{{ dist_labels|tojson }}' data-values='{{ dist_values|tojson }}'></canvas></div>
+  </div>
+  {% endif %}
+
+  <form method="get" action="/prediksi#riwayat" class="filter">
+    <input type="search" name="q" placeholder="Cari nama atau NIM" value="{{ q }}" aria-label="Cari nama atau NIM">
+    <select name="hasil" aria-label="Filter hasil">
+      <option value="">Semua hasil</option>
+      {% for k in kelas %}<option value="{{ k }}" {{ 'selected' if hasil == k }}>{{ k }}</option>{% endfor %}
+    </select>
+    <button class="btn btn-sm" type="submit">Cari</button>
+    <a class="link-reset" href="/prediksi#riwayat">Reset</a>
+    <a class="btn-detail" href="/ekspor-csv?q={{ q|urlencode }}&hasil={{ hasil|urlencode }}">Ekspor CSV</a>
+  </form>
+
+  {% if riwayat %}
+  <div class="scroll"><table>
+    <thead><tr><th>No</th><th>Nama</th><th>NIM</th><th>Hasil</th><th>Keyakinan</th><th>Waktu</th><th>Aksi</th></tr></thead>
+    <tbody>
+    {% for r in riwayat %}
+      <tr>
+        <td>{{ loop.index }}</td><td>{{ r.nama_mahasiswa }}</td><td>{{ r.nim }}</td>
+        <td><span class="tag {{ r.hasil_prediksi|lower }}">{{ r.hasil_prediksi }}</span></td>
+        <td>{{ '%.1f'|format(([r.prob_rendah, r.prob_sedang, r.prob_tinggi]|max) * 100) }}%</td>
+        <td>{{ r.created_at.strftime('%d/%m/%Y %H:%M') }}</td>
+        <td class="aksi">
+          <a class="btn-detail" href="/hasil/{{ r.id }}" target="_blank" rel="noopener">Detail</a>
+          <a class="btn-detail" href="/edit/{{ r.id }}">Edit</a>
+          <form method="post" action="/hapus/{{ r.id }}" class="form-hapus" data-nama="{{ r.nama_mahasiswa }}"><button class="btn-del" type="submit">Hapus</button></form>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody></table></div>
+  {% else %}
+  <p class="muted">{% if q or hasil %}Tidak ada data yang cocok dengan pencarian. Coba kata kunci lain atau klik Reset.{% else %}Belum ada riwayat. Isi formulir di atas untuk prediksi pertama.{% endif %}</p>
+  {% endif %}
+</section>
+{% endblock %}

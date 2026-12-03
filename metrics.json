@@ -1,0 +1,117 @@
+{
+  "accuracy": 0.8864,
+  "labels": [
+    "Rendah",
+    "Sedang",
+    "Tinggi"
+  ],
+  "precision": [
+    0.9242,
+    0.8816,
+    0.859
+  ],
+  "recall": [
+    0.8243,
+    0.9306,
+    0.9054
+  ],
+  "f1": [
+    0.8714,
+    0.9054,
+    0.8816
+  ],
+  "confusion_matrix": [
+    [
+      61,
+      5,
+      8
+    ],
+    [
+      2,
+      67,
+      3
+    ],
+    [
+      3,
+      4,
+      67
+    ]
+  ],
+  "n_total": 1100,
+  "n_train": 880,
+  "n_test": 220,
+  "n_fitur": 20,
+  "distribusi": {
+    "Rendah": 373,
+    "Sedang": 358,
+    "Tinggi": 369
+  },
+  "cv_folds": 5,
+  "cv_mean": 0.8784,
+  "cv_std": 0.0268,
+  "best_params": {
+    "max_depth": 10,
+    "max_features": "sqrt",
+    "min_samples_leaf": 1,
+    "n_estimators": 100
+  },
+  "perbandingan": [
+    {
+      "nama": "Random Forest",
+      "cv_mean": 0.8784,
+      "cv_std": 0.0268,
+      "test_acc": 0.8864,
+      "test_f1": 0.8861,
+      "params": {
+        "max_depth": 10,
+        "max_features": "sqrt",
+        "min_samples_leaf": 1,
+        "n_estimators": 100
+      }
+    },
+    {
+      "nama": "Logistic Regression",
+      "cv_mean": 0.883,
+      "cv_std": 0.034,
+      "test_acc": 0.8864,
+      "test_f1": 0.8868,
+      "params": {
+        "C": 0.1
+      }
+    },
+    {
+      "nama": "Gradient Boosting",
+      "cv_mean": 0.8886,
+      "cv_std": 0.0217,
+      "test_acc": 0.9,
+      "test_f1": 0.9001,
+      "params": {
+        "learning_rate": 0.05,
+        "max_depth": 2,
+        "n_estimators": 200
+      }
+    }
+  ],
+  "importance": {
+    "blood_pressure": 0.1468,
+    "sleep_quality": 0.0801,
+    "teacher_student_relationship": 0.0712,
+    "basic_needs": 0.0662,
+    "academic_performance": 0.065,
+    "depression": 0.0647,
+    "self_esteem": 0.0634,
+    "social_support": 0.0587,
+    "anxiety_level": 0.0585,
+    "bullying": 0.0505,
+    "safety": 0.0475,
+    "extracurricular_activities": 0.0424,
+    "peer_pressure": 0.0418,
+    "future_career_concerns": 0.0404,
+    "headache": 0.0307,
+    "living_conditions": 0.0191,
+    "study_load": 0.0185,
+    "noise_level": 0.0182,
+    "breathing_problem": 0.0117,
+    "mental_health_history": 0.0045
+  }
+}

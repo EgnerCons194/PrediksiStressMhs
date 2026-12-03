@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %} | Prediksi Stres Mahasiswa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@500;600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', path='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">Kesehatan Mental Kampus</a>
+    <nav>
+      <a href="/" class="{{ 'on' if request.url.path == '/' }}">Beranda</a>
+      <a href="/prediksi" class="{{ 'on' if request.url.path == '/prediksi' }}">Prediksi</a>
+      <a href="/contact" class="{{ 'on' if request.url.path == '/contact' }}">Kontak</a>
+    </nav>
+  </header>
+  <main class="wrap">{% block content %}{% endblock %}</main>
+  <footer class="foot">Proyek UAS Pemrograman Web Framework. Hasil prediksi bukan diagnosis medis.</footer>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="{{ url_for('static', path='charts.js') }}"></script>
+  <script src="{{ url_for('static', path='script.js') }}"></script>
+</body>
+</html>
