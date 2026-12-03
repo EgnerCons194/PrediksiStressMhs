@@ -2,8 +2,8 @@ import os
 from sqlalchemy import create_engine, inspect
 from sqlalchemy.orm import declarative_base, sessionmaker
 
-# Sesuaikan user/password/host bila perlu, atau set variabel lingkungan DATABASE_URL.
-# PostgreSQL: postgresql+psycopg2://user:pass@localhost:5432/stres_mahasiswa
+# Sesuaikan user/password/host bila perlu, atau set DATABASE_URL.
+# PostgreSQL (Supabase): postgresql+psycopg://user:pass@host:5432/postgres
 DATABASE_URL = os.getenv(
     "DATABASE_URL", "mysql+pymysql://root:@localhost:3306/stres_mahasiswa")
 
